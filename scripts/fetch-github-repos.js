@@ -28,6 +28,7 @@ import { writeFileSync, existsSync, readFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import { STUDY_REPO_NAMES } from '../src/config/study-repos.js'
+import { SITE_URL } from '../src/config/site.js'
 
 const USER = 'Bastienr17'
 const API = `https://api.github.com/users/${USER}/repos?sort=updated&per_page=100`
@@ -73,6 +74,53 @@ const outDir = fileURLToPath(new URL('../src/data', import.meta.url))
 const outFile = `${outDir}/github-repos.json`
 
 /**
+ * Topic GitHub qui marque un dépôt à mettre en avant sur le site.
+ *
+ * Même raisonnement que partout ailleurs dans ce fichier : pas de liste de
+ * noms à tenir, un critère que le dépôt porte lui-même. Le tri se fait depuis
+ * GitHub — on coche le topic sur les projets qu'on assume — et le site suit au
+ * build suivant, sans modification de code.
+ *
+ * Tant qu'aucun dépôt ne porte le topic, tous les dépôts affichables sont
+ * gardés. C'est délibéré : un critère que personne n'a encore renseigné ne
+ * doit pas vider une section du site. Le build le dit alors en clair, pour que
+ * le réglage se découvre quand on le cherche et non six mois plus tard.
+ */
+const SHOWCASE_TOPIC = 'showcase'
+
+/**
+ * Adresse de démonstration en ligne, quand le dépôt en déclare une.
+ *
+ * C'est le champ « Website » de GitHub. Plus de la moitié des dépôts le
+ * renseignent déjà, sans que le site n'en ait jamais rien fait : un visiteur
+ * non technicien n'a aucun usage d'un lien vers du code, mais il clique sur
+ * une démonstration.
+ *
+ * Trois exclusions. Une adresse qui pointe vers GitHub n'est pas une
+ * démonstration — c'est le dépôt une seconde fois, que la carte propose déjà
+ * par ailleurs. Une adresse qui pointe vers ce site non plus : le dépôt du
+ * portfolio déclare le portfolio, et un bouton « Démo » qui ramène le visiteur
+ * sur la page qu'il est en train de lire est au mieux une impasse. Et une
+ * valeur qui n'est pas une adresse http(s) analysable est ignorée plutôt que
+ * recopiée telle quelle dans un href.
+ */
+const SITE_HOST = new URL(SITE_URL).hostname
+
+const demoUrl = (repo) => {
+  const raw = repo.homepage?.trim()
+  if (!raw) return null
+  try {
+    const { protocol, hostname } = new URL(raw)
+    if (protocol !== 'https:' && protocol !== 'http:') return null
+    if (hostname === 'github.com' || hostname.endsWith('.github.com')) return null
+    if (hostname === SITE_HOST || hostname === `www.${SITE_HOST}`) return null
+    return raw
+  } catch {
+    return null
+  }
+}
+
+/**
  * Seuls les champs réellement affichés sont conservés : le reste de la réponse
  * (une centaine de clés par dépôt, dont plusieurs dizaines d'URL d'API) partirait
  * dans le bundle sans que personne ne le lise.
@@ -85,6 +133,7 @@ const keep = (repo) => ({
   updated_at: repo.updated_at,
   html_url: repo.html_url,
   stargazers_count: repo.stargazers_count ?? 0,
+  homepage: demos.get(repo.name) ?? null,
   // Seul champ gardé sans être affiché : il sert de clé de fraîcheur au
   // prochain build (voir resolveLanguages). Une date ISO par dépôt, c'est le
   // prix d'une quinzaine de requêtes économisées.
@@ -191,6 +240,67 @@ if (!Array.isArray(data)) fallback('réponse inattendue')
 const showable = data.filter(isShowable)
 if (!showable.length) fallback('aucun dépôt affichable dans la réponse')
 
+// Le topic restreint la liste quand il est utilisé, et ne fait rien tant qu'il
+// ne l'est pas (voir SHOWCASE_TOPIC).
+const showcased = showable.filter((repo) => repo.topics?.includes(SHOWCASE_TOPIC))
+const selected = showcased.length ? showcased : showable
+
+/**
+ * Adresses de démonstration retenues, par nom de dépôt.
+ *
+ * Vérifiées une fois au build : un lien « Démo » qui ouvre une page d'erreur
+ * fait plus de mal que l'absence de lien, et le champ « Website » d'un dépôt
+ * survit à l'hébergement qu'il désignait. C'est déjà le cas ici : une adresse
+ * de préproduction Vercel abandonnée répond 404 depuis longtemps sur GitHub.
+ *
+ * Seule une réponse HTTP ≥ 400 écarte une adresse — le serveur a répondu, et
+ * il a répondu qu'il n'y avait rien. Un délai dépassé ou une connexion
+ * impossible ne décident de rien : les hébergements gratuits endorment leurs
+ * instances, et un essai de ce script a justement vu une démonstration bien
+ * vivante échouer une fois puis répondre en une seconde. Entre écarter à tort
+ * un projet qui marche et garder un lien lent, le second se corrige au build
+ * suivant.
+ *
+ * Et si aucune adresse ne répond, c'est le réseau du build qui manque, pas six
+ * hébergeurs qui tombent ensemble : on ne touche à rien.
+ */
+const demos = new Map(
+  selected.map((repo) => [repo.name, demoUrl(repo)]).filter(([, url]) => url),
+)
+
+if (demos.size) {
+  const checked = await Promise.all(
+    [...demos].map(async ([name, url]) => {
+      try {
+        const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(20_000) })
+        return { name, url, status: res.status }
+      } catch {
+        return { name, url, status: null }
+      }
+    }),
+  )
+
+  if (checked.every(({ status }) => status === null)) {
+    console.warn(
+      `GitHub repos: aucune des ${demos.size} démonstrations n'a répondu, elles sont toutes ` +
+        'gardées — réseau du build probablement indisponible.',
+    )
+  } else {
+    for (const { name, url, status } of checked) {
+      if (status === null || status < 400) continue
+      demos.delete(name)
+      console.warn(`GitHub repos: démonstration écartée — ${url} répond ${status} (dépôt ${name})`)
+    }
+  }
+}
+
+if (!showcased.length) {
+  console.log(
+    `GitHub repos: aucun dépôt ne porte le topic « ${SHOWCASE_TOPIC} », les ${showable.length} ` +
+      'dépôts affichables sont gardés — cocher ce topic sur GitHub restreint la liste.',
+  )
+}
+
 /**
  * Établit la pile de chaque dépôt à partir de la répartition en octets.
  *
@@ -257,9 +367,9 @@ const resolveLanguages = async (repo) => {
   }
 }
 
-await Promise.all(showable.map(resolveLanguages))
+await Promise.all(selected.map(resolveLanguages))
 
-const repos = showable.map(keep)
+const repos = selected.map(keep)
 
 mkdirSync(outDir, { recursive: true })
 writeFileSync(outFile, `${JSON.stringify(repos, null, 2)}\n`, 'utf8')

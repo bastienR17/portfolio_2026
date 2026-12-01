@@ -429,11 +429,12 @@
         "desc": "Co-pilotage d'une équipe de 7 personnes (2 chefs de projet, 1 lead developer, 4 développeurs) pour concevoir une application mobile couplée à un objet connecté (IoT) : cadrage produit, priorisation des fonctionnalités, étude de marché et business plan."
       }
     },
-    "repos_title": "Projets techniques",
-    "repos_intro": "Mes dépôts publics, synchronisés depuis GitHub.",
+    "repos_title": "Code public",
+    "repos_intro": "Des projets d'école, des exercices et des expérimentations, laissés publics parce qu'ils disent comment je travaille — pas ce que je vends. La liste est synchronisée depuis GitHub.",
     "all": "Tous",
     "sortBy": "Trier par",
     "sortOptions": {
+      "demo": "Démo en ligne",
       "recent": "Récents",
       "stars": "Étoiles",
       "name": "Nom"
@@ -441,6 +442,7 @@
     "loadMore": "Voir plus de projets",
     "noProject": "Aucun projet trouvé dans cette technologie.",
     "detail": "Détails",
+    "demo": "Démo",
     "repo_link": "Voir le dépôt sur GitHub",
     "studies_read": "Lire la synthèse du mémoire"
   },

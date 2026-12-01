@@ -80,21 +80,43 @@ const updatedAt = computed(() =>
         {{ project.description }}
       </p>
 
-      <div class="flex items-center justify-between pt-4 mt-auto border-t border-line-soft">
+      <!-- Quand le dépôt expose une démonstration en ligne, elle passe devant
+           le code : un visiteur non technicien n'ouvre pas un dépôt, il clique
+           sur quelque chose qui marche. Le lien vers GitHub reste, en retrait.
+           Le champ vient de `homepage`, nettoyé au build par
+           scripts/fetch-github-repos.js. -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4 mt-auto border-t border-line-soft"
+      >
         <time :datetime="project.updated_at" class="text-xs text-ink-muted">
           {{ updatedAt }}
         </time>
 
-        <a
-          :href="project.html_url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 py-1.5 text-sm font-medium text-accent hover:underline underline-offset-4"
-        >
-          {{ $t('projects.detail') }}
-          <span class="sr-only">- {{ displayName }} ({{ $t('accessibility.new_window') }})</span>
-          <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
-        </a>
+        <div class="flex items-center gap-4">
+          <a
+            v-if="project.homepage"
+            :href="project.homepage"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 py-1.5 text-sm font-medium text-accent hover:underline underline-offset-4"
+          >
+            {{ $t('projects.demo') }}
+            <span class="sr-only">- {{ displayName }} ({{ $t('accessibility.new_window') }})</span>
+            <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+          </a>
+
+          <a
+            :href="project.html_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 py-1.5 text-sm hover:underline underline-offset-4"
+            :class="project.homepage ? 'text-ink-muted hover:text-accent' : 'font-medium text-accent'"
+          >
+            {{ $t('projects.detail') }}
+            <span class="sr-only">- {{ displayName }} ({{ $t('accessibility.new_window') }})</span>
+            <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </div>
   </article>

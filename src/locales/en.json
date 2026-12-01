@@ -429,11 +429,12 @@
         "desc": "Co-led a team of 7 (2 project managers, 1 lead developer, 4 developers) to build a mobile app paired with a connected device (IoT): product framing, feature prioritisation, market research and business plan."
       }
     },
-    "repos_title": "Technical projects",
-    "repos_intro": "My public repositories, synced from GitHub.",
+    "repos_title": "Public code",
+    "repos_intro": "School projects, exercises and experiments, kept public because they show how I work — not what I sell. The list is synced from GitHub.",
     "all": "All",
     "sortBy": "Sort by",
     "sortOptions": {
+      "demo": "Live demo",
       "recent": "Recent",
       "stars": "Stars",
       "name": "Name"
@@ -441,6 +442,7 @@
     "loadMore": "See more projects",
     "noProject": "No project found in this stack.",
     "detail": "Details",
+    "demo": "Demo",
     "repo_link": "View the repository on GitHub",
     "studies_read": "Read the thesis summary"
   },

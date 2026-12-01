@@ -10,7 +10,8 @@
     "updated_at": "2026-10-24T20:13:20Z",
     "html_url": "https://github.com/bastienR17/portfolio_2026",
     "stargazers_count": 0,
-    "pushed_at": "2026-10-24T20:13:16Z"
+    "homepage": null,
+    "pushed_at": "2026-12-01T16:15:04Z"
   },
   {
     "id": 620698079,
@@ -23,6 +24,7 @@
     "updated_at": "2026-08-13T19:28:21Z",
     "html_url": "https://github.com/bastienR17/Symfony_project_Ski_station",
     "stargazers_count": 0,
+    "homepage": null,
     "pushed_at": "2023-03-27T07:31:25Z"
   },
   {
@@ -35,6 +37,7 @@
     "updated_at": "2026-08-13T19:28:18Z",
     "html_url": "https://github.com/bastienR17/Tartiflette",
     "stargazers_count": 0,
+    "homepage": null,
     "pushed_at": "2023-01-10T08:17:37Z"
   },
   {
@@ -47,6 +50,7 @@
     "updated_at": "2026-08-13T19:28:16Z",
     "html_url": "https://github.com/bastienR17/Vuephone",
     "stargazers_count": 0,
+    "homepage": null,
     "pushed_at": "2023-01-22T18:41:54Z"
   },
   {
@@ -59,6 +63,7 @@
     "updated_at": "2026-08-13T19:28:13Z",
     "html_url": "https://github.com/bastienR17/text_to_voice",
     "stargazers_count": 0,
+    "homepage": "https://text-to-voice-kohl.vercel.app",
     "pushed_at": "2023-11-15T19:17:25Z"
   },
   {
@@ -71,6 +76,7 @@
     "updated_at": "2026-08-13T19:28:10Z",
     "html_url": "https://github.com/bastienR17/ml5-project",
     "stargazers_count": 0,
+    "homepage": null,
     "pushed_at": "2023-03-21T22:43:04Z"
   },
   {
@@ -83,6 +89,7 @@
     "updated_at": "2026-08-13T19:28:08Z",
     "html_url": "https://github.com/bastienR17/Clock-Creative-Web",
     "stargazers_count": 0,
+    "homepage": "https://clock-creative-web.vercel.app",
     "pushed_at": "2024-03-27T15:31:49Z"
   },
   {
@@ -95,6 +102,7 @@
     "updated_at": "2026-08-13T19:28:06Z",
     "html_url": "https://github.com/bastienR17/Rendu_librairie_open_source",
     "stargazers_count": 0,
+    "homepage": null,
     "pushed_at": "2024-01-12T13:11:10Z"
   },
   {
@@ -107,6 +115,7 @@
     "updated_at": "2026-08-13T19:28:03Z",
     "html_url": "https://github.com/bastienR17/Project_ReactJS",
     "stargazers_count": 0,
+    "homepage": null,
     "pushed_at": "2024-01-26T20:56:44Z"
   },
   {
@@ -119,6 +128,7 @@
     "updated_at": "2026-08-13T19:28:01Z",
     "html_url": "https://github.com/bastienR17/Test_Three_Js",
     "stargazers_count": 0,
+    "homepage": "https://test-three-js-git-main-bastienr17.vercel.app/",
     "pushed_at": "2025-05-23T14:49:44Z"
   },
   {
@@ -131,6 +141,7 @@
     "updated_at": "2026-08-13T19:27:58Z",
     "html_url": "https://github.com/bastienR17/Serveurio",
     "stargazers_count": 0,
+    "homepage": "https://morpionio.onrender.com",
     "pushed_at": "2024-05-19T17:45:27Z"
   },
   {
@@ -143,6 +154,7 @@
     "updated_at": "2026-08-13T19:27:56Z",
     "html_url": "https://github.com/bastienR17/test_lea",
     "stargazers_count": 0,
+    "homepage": "https://test-l-a.vercel.app",
     "pushed_at": "2026-05-24T22:11:29Z"
   }
 ]

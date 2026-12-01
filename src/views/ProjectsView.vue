@@ -47,8 +47,27 @@ const studyRepos = STUDY_REPOS
 // par an, et la section s'affiche avec le reste de la page au lieu d'attendre
 // un aller-retour réseau.
 const projects = ref(githubRepos)
-const limit = ref(6)
-const sortBy = ref('updated')
+
+/**
+ * Nombre de cartes affichées avant le bouton « voir plus ».
+ *
+ * Trois, pas six : cette section vient après deux blocs de fond — l'étude de
+ * cas Aidy et les fiches de mission — et n'a pas à peser autant qu'eux. Celui
+ * qui veut la suite la demande.
+ */
+const INITIAL_LIMIT = 3
+const limit = ref(INITIAL_LIMIT)
+/**
+ * Tri par défaut : les dépôts dont la démonstration est en ligne d'abord.
+ *
+ * La section ne montre que trois cartes avant le bouton « voir plus », et
+ * l'ordre par date mettait en tête les trois seuls dépôts sans démonstration.
+ * Un visiteur non technicien n'ouvre pas un dépôt : il clique sur quelque
+ * chose qui marche. L'ordre par date reste disponible dans le sélecteur, sous
+ * son vrai nom — il n'aurait pas été honnête de le garder comme étiquette d'un
+ * tri qui ne suit plus la date.
+ */
+const sortBy = ref('demo')
 const selectedStack = ref('All')
 
 // Un dépôt compte désormais dans chacune de ses piles : le projet Symfony
@@ -66,10 +85,15 @@ const matchingProjects = computed(() =>
 )
 
 const filteredAndSortedProjects = computed(() => {
+  const byDate = (a, b) => new Date(b.updated_at) - new Date(a.updated_at)
   const result = [...matchingProjects.value].sort((a, b) => {
     if (sortBy.value === 'stars') return (b.stargazers_count || 0) - (a.stargazers_count || 0)
     if (sortBy.value === 'name') return (a.name || '').localeCompare(b.name || '')
-    return new Date(b.updated_at) - new Date(a.updated_at)
+    // À démonstration égale — présente des deux côtés ou absente des deux —
+    // la date départage, sinon l'ordre des cartes dépendrait de celui du JSON.
+    if (sortBy.value === 'demo')
+      return (b.homepage ? 1 : 0) - (a.homepage ? 1 : 0) || byDate(a, b)
+    return byDate(a, b)
   })
   return result.slice(0, limit.value)
 })
@@ -369,7 +393,7 @@ const filteredAndSortedProjects = computed(() => {
             <button
               v-for="stack in availableStacks"
               :key="stack"
-              @click="selectedStack = stack; limit = 6"
+              @click="selectedStack = stack; limit = INITIAL_LIMIT"
               :aria-pressed="selectedStack === stack"
               class="px-3 py-1.5 border text-sm transition-colors"
               :class="selectedStack === stack
@@ -387,6 +411,7 @@ const filteredAndSortedProjects = computed(() => {
               v-model="sortBy"
               class="bg-surface border border-line text-ink text-sm py-2 px-3 cursor-pointer"
             >
+              <option value="demo">{{ $t('projects.sortOptions.demo') }}</option>
               <option value="updated">{{ $t('projects.sortOptions.recent') }}</option>
               <option value="stars">{{ $t('projects.sortOptions.stars') }}</option>
               <option value="name">{{ $t('projects.sortOptions.name') }}</option>
