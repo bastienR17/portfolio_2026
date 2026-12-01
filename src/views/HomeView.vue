@@ -53,7 +53,23 @@ const stats = [
   { target: 3, suffix: '', key: 'home.stat_certs', detail: 'home.stat_certs_detail' },
 ]
 
-const counts = ref(stats.map(() => 0))
+/**
+ * Valeurs affichées par les compteurs.
+ *
+ * Initialisées aux valeurs FINALES, et non à zéro. Le corps de la page est
+ * prérendu (postbuild), et le prérendu fige l'état initial : partir de zéro
+ * écrivait « 0 ans d'expérience, 0 domaines d'intervention » dans le HTML
+ * servi. Un robot qui n'exécute pas le JavaScript — et un visiteur qui l'a
+ * désactivé — n'ont jamais lu autre chose que quatre zéros, ce qui vidait de
+ * son sens l'effort même de prérendre le corps des pages.
+ *
+ * Le serveur et la première image du navigateur affichent donc la même chose,
+ * sans écart à l'hydratation, et onMounted remet à zéro juste avant d'animer.
+ * Les compteurs étant sous la ligne de flottaison, cette remise à zéro n'est
+ * pas vue — sauf à recharger la page déjà défilée jusqu'à eux, où l'animation
+ * se joue comme avant.
+ */
+const counts = ref(stats.map((stat) => stat.target))
 const statsEl = ref(null)
 let intervals = []
 let counterObserver = null
@@ -75,11 +91,13 @@ function animateCounters() {
 }
 
 onMounted(() => {
-  // En mouvement réduit, on affiche directement les valeurs finales.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    counts.value = stats.map((s) => s.target)
-    return
-  }
+  // En mouvement réduit, il n'y a rien à faire : les valeurs finales sont déjà
+  // celles qui sont affichées.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  // À partir d'ici le JavaScript a la main, donc remettre à zéro ne risque
+  // plus d'y laisser quiconque.
+  counts.value = stats.map(() => 0)
 
   // Le hero occupe désormais tout l'écran : les compteurs commencent sous la
   // ligne de flottaison. Lancés au montage, ils auraient fini leur course
