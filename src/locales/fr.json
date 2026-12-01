@@ -24,7 +24,7 @@
     },
     "projects": {
       "title": "Réalisations & études de cas - Bastien Roc",
-      "description": "Études de cas détaillées : solution déployée auprès de 2 500 collaborateurs, pilotage d'intégrations front-end, projet agile à la SNCF. Contexte, mission, résultats."
+      "description": "Études de cas détaillées : un assistant IA documentaire RAG sur un périmètre de 2 500 agents, pilotage d'intégrations front-end, projet agile à la SNCF. Contexte, mission, résultats."
     },
     "contact": {
       "title": "Contact - Bastien Roc, transformation digitale",
@@ -37,6 +37,10 @@
     "notfound": {
       "title": "Page introuvable - Bastien Roc",
       "description": "Cette page n'existe pas ou a été déplacée."
+    },
+    "memoire": {
+      "title": "Former à l'IA sans effrayer - mémoire de Bastien Roc",
+      "description": "Synthèse de mon mémoire d'ingénieur : comment former à l'IA des équipes réticentes. Trois phases d'adoption observées, leviers, freins et dix préconisations opérationnelles."
     }
   },
   "notfound": {
@@ -68,7 +72,7 @@
       "state": {
         "org": "Ministères Transition Écologique & Transports",
         "role": "CDD - Chef de projet MOA SIRH & IA",
-        "detail": "Solution déployée auprès de 2 500 collaborateurs"
+        "detail": "Assistant IA documentaire, périmètre de 2 500 agents"
       },
       "retail": {
         "org": "Sephora",
@@ -228,10 +232,10 @@
     "exp1": {
       "role": "CDD - Chef de projet MOA SIRH & IA",
       "company": "Ministères Transition Écologique, Transports & Logement - La Défense",
-      "date": "Oct. 2024 – Déc. 2026",
-      "desc": "Je pilote en AMOA le déploiement d'une solution de recherche d'information à l'échelle des 2 500 collaborateurs concernés, en assurant la relation entre les équipes métier et les équipes techniques.",
+      "date": "Depuis oct. 2024",
+      "desc": "Je pilote en AMOA le déploiement d'une solution de recherche d'information sur un périmètre de 2 500 agents, en assurant la relation entre les équipes métier et les équipes techniques.",
       "tasks": [
-        "Solution de recherche déployée auprès de 2 500 collaborateurs",
+        "Assistant IA documentaire déployé en pilote sur un périmètre de 2 500 agents",
         "Montée en compétences de 100 collaborateurs (logiciels et IA)",
         "Une vingtaine de supports pédagogiques d'accompagnement",
         "Définition et pilotage des KPI de performance",
@@ -301,7 +305,7 @@
       "ministeres": {
         "org": "Ministères de la Transition Écologique, des Transports & du Logement",
         "role": "CDD - Chef de projet MOA SIRH & IA",
-        "period": "Oct. 2024 – Déc. 2026",
+        "period": "Depuis oct. 2024",
         "context": "Une administration de 2 500 agents où retrouver la bonne information RH prenait un temps considérable, avec des habitudes de travail bien ancrées.",
         "mission": "Piloter Aidy, un assistant IA fondé sur le RAG et un modèle Mistral, donnant accès à la documentation RH, de la conception technique jusqu'à l'adoption réelle sur le terrain. Mission en cours.",
         "actions": [
@@ -314,7 +318,7 @@
           "Définition et suivi des indicateurs d'adoption"
         ],
         "results": [
-          "Déploiement à l'échelle des 2 500 collaborateurs concernés",
+          "Phase pilote conduite sur un périmètre de 2 500 agents",
           "100 collaborateurs montés en compétences sur les nouveaux outils et l'IA",
           "Plusieurs processus internes automatisés",
           "Résistances au changement réduites par un accompagnement structuré"
@@ -354,6 +358,55 @@
         ]
       }
     },
+    "aidy": {
+      "eyebrow": "Étude de cas approfondie",
+      "title": "Aidy — un assistant IA documentaire dans une administration",
+      "org": "Ministères de la Transition Écologique, des Transports & du Logement",
+      "role": "CDD - Chef de projet MOA SIRH & IA",
+      "period": "Depuis oct. 2024",
+      "figures": {
+        "scope_value": "2 500",
+        "scope_label": "agents dans le périmètre RH",
+        "trained_value": "100",
+        "trained_label": "utilisateurs pilotes formés",
+        "materials_value": "20",
+        "materials_label": "supports pédagogiques produits"
+      },
+      "problem_label": "Le problème",
+      "problem": "Dans une administration de 2 500 agents, l'information RH existe : elle est simplement introuvable. Les modes opératoires sont dispersés, versionnés à la main, et la bonne réponse arrive plus vite en appelant un collègue qu'en cherchant dans la documentation. Le projet ne consistait donc pas à écrire de la documentation de plus, mais à rendre interrogeable celle qui existait — sans demander aux agents de changer leur façon de poser une question.",
+      "archi_label": "L'architecture",
+      "archi_intro": "Un agent conversationnel fondé sur le RAG : la réponse est générée par un modèle Mistral, mais toujours à partir d'extraits de la documentation RH réelle, cités en source. Aucun savoir métier n'est confié à la mémoire du modèle.",
+      "archi_nodes": [
+        "Corpus RH",
+        "Chunking sémantique",
+        "Index vectoriel",
+        "Modèle Mistral",
+        "Agents & API (MCP)"
+      ],
+      "archi_steps": [
+        "Les modes opératoires RH rassemblés dans Doc SIRH, la base documentaire de référence de l'équipe : un corpus dispersé ne s'indexe pas, et sa migration vers HR4You est préparée dans la même logique.",
+        "Un découpage sémantique des documents plutôt qu'au nombre de caractères — une procédure coupée au milieu d'une étape produit une réponse qui s'arrête au milieu d'une étape.",
+        "Une indexation reconstruite par un pipeline CI/CD à chaque mise à jour de la documentation : sinon l'assistant répond juste, mais avec la version de l'an dernier.",
+        "La génération contrainte aux extraits retrouvés et accompagnée de ses sources, pour que l'agent puisse vérifier plutôt que croire.",
+        "Une architecture MCP pour exposer les API métier aux assistants, afin que l'outil ne reste pas limité à de la documentation figée."
+      ],
+      "adoption_label": "L'adoption, qui était le vrai sujet",
+      "adoption": [
+        "Un diagnostic des craintes avant toute démonstration : savoir ce que les équipes redoutent — la surveillance, le remplacement, l'erreur — avant de leur montrer un outil.",
+        "Une phase pilote volontairement étroite, centrée sur une équipe d'assistance d'une huitaine de personnes, initialement réticente.",
+        "Une vingtaine de supports pédagogiques et des formations animées en direct, construits sur les tâches réelles des agents plutôt que sur les fonctionnalités de l'outil.",
+        "Un champion interne — un agent qui s'était formé seul — intégré aux réunions : son témoignage a libéré la parole là où la mienne ne portait plus.",
+        "Des indicateurs d'adoption définis dès le départ, sur les quatre niveaux du modèle de Kirkpatrick."
+      ],
+      "lessons_label": "Ce que j'en retiens",
+      "lessons": [
+        "Les freins les plus durs n'étaient pas techniques mais institutionnels : les arbitrages se jouent entre chefs de bureau, à un niveau où un chef de projet ne décide pas. Les repérer tôt évite de les confondre avec de la mauvaise volonté.",
+        "Les comportements évoluent en trois temps — méfiance, expérimentation, intégration — et une frange de 10 à 15 % reste en retrait quoi qu'on fasse. L'accompagnement doit être prévu pour elle, pas pour la moyenne.",
+        "Un pair convainc mieux qu'un chef de projet. Repérer et outiller les champions internes a produit plus d'effet que n'importe quel support que j'ai pu rédiger."
+      ],
+      "figures_note": "Chiffres arrêtés au périmètre de la phase pilote, tels qu'ils figurent dans mon mémoire professionnel.",
+      "memoire_link": "Lire la méthode d'accompagnement en détail"
+    },
     "studies_title": "Projets",
     "studies": {
       "dsfr": {
@@ -388,7 +441,95 @@
     "loadMore": "Voir plus de projets",
     "noProject": "Aucun projet trouvé dans cette technologie.",
     "detail": "Détails",
-    "repo_link": "Voir le dépôt sur GitHub"
+    "repo_link": "Voir le dépôt sur GitHub",
+    "studies_read": "Lire la synthèse du mémoire"
+  },
+  "memoire": {
+    "eyebrow": "Mémoire professionnel",
+    "title": "Former à l'IA sans effrayer",
+    "subtitle": "Concevoir une approche pédagogique adaptée aux collaborateurs réticents aux technologies",
+    "meta": "Diplôme d'ingénieur, IIM / ESILV - 2025-2026",
+    "question_label": "Problématique",
+    "question": "Comment élaborer et évaluer des méthodes de formation accessibles pour familiariser les équipes, même les plus réfractaires, à des outils d'IA basiques, afin d'en favoriser l'adoption et l'appropriation ?",
+    "why_label": "Pourquoi ce sujet",
+    "why": [
+      "Le principal défi des organisations face à l'IA n'est pas l'intégration technique, c'est l'accompagnement humain. Les outils sont arrivés vite, et avec eux des réactions contrastées : la même technologie fascine et inquiète, parfois dans la même équipe, parfois chez la même personne.",
+      "Sans approche pédagogique adaptée, le risque est une fracture nette entre les collaborateurs déjà à l'aise et ceux qui ne le sont pas — les seconds étant écartés des nouveaux usages sans qu'aucune décision n'ait été prise en ce sens. Ce mémoire cherche comment transformer cette crainte en levier d'engagement, en plaçant la confiance avant l'outil."
+    ],
+    "method_label": "Comment j'ai travaillé",
+    "method": "Une étude de cas en observation participante : j'étais le chef de projet du déploiement que j'observais. Le terrain est le projet Aidy, l'assistant IA documentaire du périmètre RH d'un ministère, et plus précisément sa phase pilote.",
+    "method_points": [
+      "Un périmètre restreint et assumé : une équipe d'assistance d'environ huit personnes, initialement réticente, suivie dans la durée.",
+      "Un recueil mêlant observation directe, réunions régulières avec les utilisateurs pilotes et retours informels.",
+      "Une limite claire : finesse d'analyse élevée, représentativité statistique faible. Les chiffres de ce travail décrivent un pilote, pas une généralisation."
+    ],
+    "phases_label": "Ce que j'ai observé : trois temps, pas une courbe",
+    "phases": [
+      "Découverte anxieuse — Méfiance, refus d'expérimenter, usage très limité. Les collaborateurs testent prudemment, craignent l'erreur et cherchent la validation du manager ou des pairs. Deux à six semaines après la première formation.",
+      "Expérimentation progressive — Chacun identifie ses propres cas d'usage et les partage. Les premiers gains tangibles jouent un rôle de déclencheur : l'anxiété baisse, la curiosité monte, les échanges informels sur l'IA apparaissent.",
+      "Intégration durable — Usage régulier et autonome, bibliothèques de prompts personnelles, et remise en question des processus qui n'en bénéficient pas encore. L'outil est devenu banal."
+    ],
+    "phases_note": "Ce chemin n'est ni linéaire ni universel : une frange souvent estimée entre 10 et 15 % reste bloquée dans les deux premières phases et demande un accompagnement personnalisé. Sur mon terrain, certains utilisateurs pilotes regardaient encore l'outil à distance quatre mois après le lancement.",
+    "levers_label": "Les leviers qui comptent",
+    "levers_strategic_label": "Stratégiques",
+    "levers_strategic": [
+      "Un portage visible et répété de la direction.",
+      "Une communication transparente sur les objectifs, les limites et les impacts — l'opacité produit de la résistance.",
+      "Un alignement explicite entre la formation et la stratégie de l'organisation."
+    ],
+    "levers_pedago_label": "Pédagogiques",
+    "levers_pedago": [
+      "Un ancrage dans des cas d'usage réels et immédiats, jamais dans la théorie.",
+      "Des parcours différenciés : ne pas noyer les débutants, ne pas ennuyer les avancés.",
+      "Une communauté d'apprentissage où le partage entre pairs est organisé, pas espéré."
+    ],
+    "levers_human_label": "Humains et managériaux",
+    "levers_human": [
+      "Des managers qui pratiquent eux-mêmes ce qu'ils demandent.",
+      "Des champions internes identifiés et valorisés.",
+      "Un droit à l'erreur formellement reconnu, pas seulement toléré."
+    ],
+    "brakes_label": "Les freins qui résistent",
+    "brakes_individual_label": "Côté individus",
+    "brakes_individual": [
+      "La peur d'être surveillé : la crainte que les usages soient tracés pour évaluer. Elle est légitime et doit être traitée explicitement.",
+      "Le syndrome de l'imposteur numérique : se sentir illégitime à utiliser l'outil, de peur de mal l'utiliser.",
+      "Une résistance de valeurs — expertise, métier, lien humain — qui ne se résout pas par la formation seule."
+    ],
+    "brakes_org_label": "Côté organisation",
+    "brakes_org": [
+      "L'absence de temps dédié, frein le plus souvent cité : sans créneau protégé, la formation s'évapore dans l'urgence.",
+      "Un manager non engagé, qui neutralise à lui seul l'effet de la formation sur son équipe.",
+      "Des outils trop nombreux ou trop instables : on ne se forme pas à ce qui change tous les trois mois."
+    ],
+    "brakes_field": "Sur mon terrain, les freins décisifs n'étaient pas techniques mais institutionnels et politiques : les lever supposait des arbitrages entre chefs de bureau et responsables de niveau supérieur, hors de portée d'un chef de projet. C'est le résultat que je n'avais pas anticipé.",
+    "reco_label": "Dix préconisations",
+    "reco_intro": "La partie opérationnelle du mémoire, destinée aux équipes RH, aux formateurs et aux managers qui engagent une démarche de ce type.",
+    "reco": [
+      "Écouter avant de former — Diagnostiquer les représentations et les craintes avant tout déploiement, et s'en servir pour personnaliser la communication et les contenus.",
+      "Communiquer de façon transparente et répétée — Ne jamais présenter l'IA comme une solution à tout, ni minimiser ce qu'elle transforme. Répondre ouvertement sur l'emploi, la surveillance et les données.",
+      "Former les managers en premier — Aucun dispositif ne tient sans managers formés et engagés, sur les outils comme sur l'accompagnement du changement.",
+      "Partir des usages métier, pas de la technologie — La question est toujours « en quoi cet outil améliore-t-il votre quotidien ? », jamais « voici ses fonctionnalités ».",
+      "Garantir le droit à l'expérimentation et à l'erreur — Un espace de test sans enjeu de performance, où l'erreur est affichée comme une étape normale.",
+      "Différencier les parcours selon les profils — Diagnostic de départ, groupes de niveau, modalités variées : présentiel, distanciel, tutorat par les pairs.",
+      "Gamifier l'apprentissage — Défis, mécaniques de jeu, hackathons internes : le jeu réduit l'anxiété et autorise la prise de risque.",
+      "Identifier et valoriser les champions internes — Les former plus profondément et leur confier un rôle de référent : ce sont les multiplicateurs d'adoption.",
+      "Mesurer avec les quatre niveaux de Kirkpatrick — Pas seulement la satisfaction à chaud : évaluation à froid à J+30, comportements à J+60, résultats à J+90 et au-delà.",
+      "Inscrire la formation dans l'amélioration continue — L'IA bouge vite : cycles d'actualisation des contenus, espaces de partage, mises à jour annuelles."
+    ],
+    "measure_label": "Mesurer, aux quatre niveaux",
+    "measure_intro": "Le modèle de Kirkpatrick sert de cadre d'évaluation, parce qu'un questionnaire de satisfaction ne dit rien de ce qui a changé dans le travail.",
+    "measure": [
+      "Réaction — Comment la formation a-t-elle été vécue ?",
+      "Apprentissage — Qu'est-ce qui a réellement été acquis ?",
+      "Comportement — Les pratiques ont-elles changé, un mois après ?",
+      "Résultats — Qu'est-ce que l'organisation y gagne, au-delà du ressenti ?"
+    ],
+    "quote": "On n'adopte pas un outil, on adopte une nouvelle façon de travailler. Et une nouvelle façon de travailler ne s'impose pas : elle se co-construit, elle s'explique, elle s'expérimente, elle se réévalue.",
+    "aidy_link": "Voir le terrain de ce mémoire : le projet Aidy",
+    "cta_title": "Un déploiement d'IA à accompagner ?",
+    "cta_desc": "C'est exactement le sujet sur lequel j'interviens : cadrage, formation, mesure de l'adoption. Le premier échange est sans engagement.",
+    "cta": "Parler de votre projet"
   },
   "prestations": {
     "title": "Prestations",

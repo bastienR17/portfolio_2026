@@ -68,5 +68,6 @@ export const SITEMAP_ROUTES = [
   { path: '/about', seoKey: 'about', view: 'AboutView.vue', priority: '0.8', changefreq: 'monthly' },
   { path: '/projects', seoKey: 'projects', view: 'ProjectsView.vue', priority: '0.7', changefreq: 'weekly' },
   { path: '/contact', seoKey: 'contact', view: 'ContactView.vue', priority: '0.7', changefreq: 'yearly' },
+  { path: '/memoire', seoKey: 'memoire', view: 'MemoireView.vue', priority: '0.6', changefreq: 'yearly' },
   { path: '/mentions-legales', seoKey: 'legal', view: 'LegalView.vue', priority: '0.2', changefreq: 'yearly' },
 ]

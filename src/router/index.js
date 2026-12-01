@@ -43,6 +43,16 @@ const router = createRouter({
       meta: { seoKey: 'prestations' }
     },
     {
+      // La synthèse du mémoire d'ingénieur : une page de contenu, pas une
+      // fiche de projet. Elle n'est pas dans la nav — cinq entrées y suffisent
+      // — mais atteignable depuis la fiche Aidy et depuis la fiche « Projets »
+      // du mémoire, et elle est indexable comme les autres.
+      path: '/memoire',
+      name: 'memoire',
+      component: () => import('../views/MemoireView.vue'),
+      meta: { seoKey: 'memoire' }
+    },
+    {
       path: '/mentions-legales',
       name: 'legal',
       component: () => import('../views/LegalView.vue'),

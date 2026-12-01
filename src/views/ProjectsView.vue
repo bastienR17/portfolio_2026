@@ -15,6 +15,21 @@ useReveal()
 const cases = ['ministeres', 'sephora', 'sncf']
 const studies = ['dsfr', 'memoire', 'startup']
 
+// Les trois chiffres de la fiche Aidy. Chaque clé donne un couple
+// <clé>_value / <clé>_label dans projects.aidy.figures : la valeur et son
+// unité restent côte à côte dans les traductions, puisque « 2 500 » ne veut
+// rien dire sans « agents ».
+const aidyFigures = ['scope', 'trained', 'materials']
+
+/**
+ * Fiches qui ont une page à elles sur ce site.
+ *
+ * Distinct de STUDY_REPOS, qui pointe vers du code hébergé ailleurs : ici le
+ * lien reste interne, donc c'est un <RouterLink> et non un <a target="_blank">.
+ * Le mémoire est le premier cas — sa synthèse est une page, pas un dépôt.
+ */
+const studyPages = { memoire: '/memoire' }
+
 /**
  * Dépôt public d'un projet, quand il en a un.
  *
@@ -71,6 +86,135 @@ const filteredAndSortedProjects = computed(() => {
       <p class="max-w-2xl text-lg text-ink-muted leading-relaxed">
         {{ $t('projects.intro') }}
       </p>
+    </section>
+
+    <!-- ─── Étude de cas approfondie : Aidy ─────────────────── -->
+    <!-- Mise avant les trois fiches de mission : c'est le seul projet qui
+         montre à la fois l'AMOA, la technique et l'adoption, c'est-à-dire ce
+         que vend la page Prestations. Les fiches qui suivent donnent le
+         parcours ; celle-ci donne la preuve.
+         L'ancre sert au lien que la page du mémoire renvoie ici. -->
+    <section id="aidy" class="bg-page scroll-mt-24">
+      <div class="max-w-6xl mx-auto px-6 pb-16 md:pb-20">
+        <article class="reveal card-punch is-static bg-surface p-8 md:p-12">
+
+          <header class="mb-10">
+            <p class="tag-stamp text-ink mb-6">{{ $t('projects.aidy.eyebrow') }}</p>
+            <h2 class="h-section text-ink mb-4 max-w-3xl">
+              {{ $t('projects.aidy.title') }}
+            </h2>
+            <p class="text-sm text-ink-muted">
+              {{ $t('projects.aidy.org') }}
+              <span class="text-accent"> · </span>
+              {{ $t('projects.aidy.role') }}
+              <span class="text-accent"> · </span>
+              {{ $t('projects.aidy.period') }}
+            </p>
+          </header>
+
+          <!-- Les trois chiffres du pilote. flex-col-reverse parce que le
+               nombre se lit avant son unité, alors qu'une <dl> impose le
+               <dt> avant le <dd> dans le balisage. -->
+          <dl class="grid grid-cols-1 sm:grid-cols-3 gap-8 border-y border-line-soft py-8 mb-12">
+            <div v-for="key in aidyFigures" :key="key" class="flex flex-col-reverse gap-1">
+              <dt class="text-sm text-ink-muted leading-snug">
+                {{ $t(`projects.aidy.figures.${key}_label`) }}
+              </dt>
+              <dd class="font-display text-4xl md:text-5xl text-accent leading-none">
+                {{ $t(`projects.aidy.figures.${key}_value`) }}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mb-12 max-w-3xl">
+            <h3 class="text-sm font-semibold text-accent mb-3">{{ $t('projects.aidy.problem_label') }}</h3>
+            <p class="text-ink-muted leading-relaxed">{{ $t('projects.aidy.problem') }}</p>
+          </div>
+
+          <div class="mb-12">
+            <h3 class="text-sm font-semibold text-accent mb-3">{{ $t('projects.aidy.archi_label') }}</h3>
+            <p class="text-ink-muted leading-relaxed mb-8 max-w-3xl">{{ $t('projects.aidy.archi_intro') }}</p>
+
+            <!-- Le pipeline en HTML plutôt qu'en SVG : cinq étages lisibles en
+                 ligne sur grand écran, empilés sur téléphone, sans gabarit à
+                 recalculer ni texte qui rétrécit sous la limite de lisibilité.
+                 La flèche change de sens avec la direction du flux. -->
+            <ol class="flex flex-col sm:flex-row sm:items-stretch gap-2 mb-10">
+              <li
+                v-for="(node, i) in tm('projects.aidy.archi_nodes')"
+                :key="i"
+                class="flex flex-col gap-2 sm:flex-1 sm:flex-row sm:items-center"
+              >
+                <span
+                  class="flex-1 grid place-items-center text-center bg-surface-2 border border-line px-3 py-3 text-sm text-ink"
+                >
+                  {{ node }}
+                </span>
+                <span v-if="i < 4" class="shrink-0 text-center text-accent" aria-hidden="true">
+                  <span class="sm:hidden">↓</span>
+                  <span class="hidden sm:inline">→</span>
+                </span>
+              </li>
+            </ol>
+
+            <ol class="space-y-5 max-w-3xl">
+              <li v-for="(step, i) in tm('projects.aidy.archi_steps')" :key="i" class="flex gap-4">
+                <span class="index-num text-xl shrink-0 pt-0.5" aria-hidden="true">0{{ i + 1 }}</span>
+                <p class="text-ink-muted leading-relaxed">{{ step }}</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-x-12 gap-y-10 pt-10 border-t border-line-soft">
+            <div>
+              <h3 class="text-sm font-semibold text-accent mb-4">{{ $t('projects.aidy.adoption_label') }}</h3>
+              <ul class="space-y-3">
+                <li
+                  v-for="(item, i) in tm('projects.aidy.adoption')"
+                  :key="i"
+                  class="flex gap-3 text-sm text-ink-muted leading-relaxed"
+                >
+                  <span class="text-accent shrink-0" aria-hidden="true">-</span>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-semibold text-accent mb-4">{{ $t('projects.aidy.lessons_label') }}</h3>
+              <ul class="space-y-3">
+                <li
+                  v-for="(item, i) in tm('projects.aidy.lessons')"
+                  :key="i"
+                  class="flex gap-3 text-sm text-ink leading-relaxed"
+                >
+                  <span class="text-accent shrink-0" aria-hidden="true">→</span>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <footer
+            class="mt-10 pt-8 border-t border-line-soft flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <!-- Les chiffres viennent du mémoire, et le mémoire dit qu'ils
+                 décrivent un pilote. Le dire ici évite que la page promette
+                 plus que la page suivante. -->
+            <p class="text-xs text-ink-muted max-w-xl leading-relaxed">
+              {{ $t('projects.aidy.figures_note') }}
+            </p>
+            <RouterLink
+              to="/memoire"
+              class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline underline-offset-4 shrink-0"
+            >
+              {{ $t('projects.aidy.memoire_link') }}
+              <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+            </RouterLink>
+          </footer>
+
+        </article>
+      </div>
     </section>
 
     <!-- ─── Études de cas ───────────────────────────────────── -->
@@ -179,8 +323,20 @@ const filteredAndSortedProjects = computed(() => {
               {{ $t(`projects.studies.${key}.question`) }}
             </blockquote>
 
-            <!-- Le lien n'apparaît que pour les projets dont le code est
-                 public : les autres n'ont rien à montrer de plus que la fiche. -->
+            <!-- Une fiche dont la synthèse est publiée ici renvoie vers sa
+                 page ; celles dont le code est public renvoient vers le dépôt.
+                 Les autres n'ont rien à montrer de plus que la fiche. -->
+            <p v-if="studyPages[key]" class="mt-6">
+              <RouterLink
+                :to="studyPages[key]"
+                class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline underline-offset-4"
+              >
+                {{ $t('projects.studies_read') }}
+                <span class="sr-only"> - {{ $t(`projects.studies.${key}.title`) }}</span>
+                <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+              </RouterLink>
+            </p>
+
             <p v-if="studyRepos[key]" class="mt-6">
               <a
                 :href="studyRepos[key]"
