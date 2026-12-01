@@ -31,6 +31,52 @@ const aidyFigures = ['scope', 'trained', 'materials']
 const studyPages = { memoire: '/memoire' }
 
 /**
+ * Captures d'écran d'une fiche, une par thème.
+ *
+ * Deux images et non une : la capture claire sur fond sombre — ou l'inverse —
+ * est un rectangle qui éclaire la page. Le thème étant porté par une classe
+ * sur <html> et non par `prefers-color-scheme`, `<picture media>` ne peut pas
+ * les départager : ce sont donc deux <img>, montrés par la variante `dark:`.
+ * Le coût redouté — télécharger les deux — ne se produit pas : mesuré dans le
+ * navigateur, l'image masquée par `display:none` n'est jamais chargée, parce
+ * qu'un élément sans boîte n'entre jamais dans le champ de vision que guette
+ * `loading="lazy"`. Elle n'arrive qu'au passage au thème sombre. Même si ce
+ * comportement changeait, 43 Ko différés resteraient moins chers qu'un état
+ * de thème partagé à introduire dans toute l'application pour une image.
+ *
+ * Le bloc-marque de l'État (Marianne, nom du ministère) est recadré hors de
+ * ces captures : ce site est commercial, et afficher la marque de l'État y
+ * laisserait entendre une caution qu'il n'a pas. Ce qui reste montre ce qui
+ * est à montrer — le rendu DSFR produit par l'extension.
+ */
+const studyShots = {
+  dsfr: { light: '/dsfr-apercu-clair.webp', dark: '/dsfr-apercu-sombre.webp' },
+}
+
+/**
+ * Témoignages, écrits « Citation — Prénom Nom, Fonction ».
+ *
+ * La liste est vide tant que personne n'a donné son accord écrit, et la
+ * section entière disparaît dans ce cas : une page qui annonce « ce qu'ils en
+ * disent » au-dessus d'un vide dit surtout que personne ne l'a dit. Ajouter
+ * une entrée dans les deux fichiers de langue suffit à la faire apparaître —
+ * les deux, parce que check-locales.js casse le build si une langue en déclare
+ * une de plus que l'autre, ce qui est précisément le rappel qu'on veut ici.
+ *
+ * Une citation n'est publiée qu'avec le nom et la fonction de son auteur :
+ * « un manager » ne vaut rien, et c'est invérifiable.
+ */
+const testimonials = computed(() => tm('projects.testimonials'))
+
+/** Sépare la citation de son attribution, sur le tiret cadratin. */
+const attribution = (entry) => {
+  const at = entry.lastIndexOf(' — ')
+  return at === -1
+    ? { quote: entry, author: '' }
+    : { quote: entry.slice(0, at), author: entry.slice(at + 3) }
+}
+
+/**
  * Dépôt public d'un projet, quand il en a un.
  *
  * La table vit dans src/config/study-repos.js : fetch-github-repos.js en a
@@ -313,6 +359,28 @@ const filteredAndSortedProjects = computed(() => {
       </div>
     </section>
 
+    <!-- ─── Témoignages ─────────────────────────────────────── -->
+    <!-- Placés après les études de cas : une parole extérieure vaut au moment
+         où l'on vient de lire des résultats que je suis seul à affirmer. -->
+    <section v-if="testimonials.length" class="bg-page">
+      <div class="max-w-5xl mx-auto px-6 py-20 md:py-24">
+        <h2 class="reveal h-section text-ink mb-12 max-w-2xl">
+          {{ $t('projects.testimonials_title') }}
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-10">
+          <figure v-for="(entry, i) in testimonials" :key="i" class="reveal">
+            <blockquote class="font-display text-xl md:text-2xl text-ink leading-tight">
+              « {{ attribution(entry).quote }} »
+            </blockquote>
+            <figcaption class="mt-4 text-sm text-ink-muted border-l-2 border-accent pl-4">
+              {{ attribution(entry).author }}
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ─── Projets ─────────────────────────────────────────── -->
     <section class="bg-page">
       <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
@@ -346,6 +414,30 @@ const filteredAndSortedProjects = computed(() => {
             >
               {{ $t(`projects.studies.${key}.question`) }}
             </blockquote>
+
+            <figure v-if="studyShots[key]" class="mt-6">
+              <img
+                :src="studyShots[key].light"
+                :alt="$t(`projects.studies.${key}.shot_alt`)"
+                width="1100"
+                height="878"
+                loading="lazy"
+                decoding="async"
+                class="w-full border border-line dark:hidden"
+              />
+              <img
+                :src="studyShots[key].dark"
+                :alt="$t(`projects.studies.${key}.shot_alt`)"
+                width="1100"
+                height="878"
+                loading="lazy"
+                decoding="async"
+                class="w-full border border-line hidden dark:block"
+              />
+              <figcaption class="mt-2 text-xs text-ink-muted leading-relaxed">
+                {{ $t(`projects.studies.${key}.shot_caption`) }}
+              </figcaption>
+            </figure>
 
             <!-- Une fiche dont la synthèse est publiée ici renvoie vers sa
                  page ; celles dont le code est public renvoient vers le dépôt.

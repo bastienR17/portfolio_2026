@@ -413,7 +413,9 @@
         "title": "DSFR preview for Markdown - VS Code extension",
         "org": "Tool built for the team - French Ministries for Ecological Transition",
         "period": "Since Oct. 2026",
-        "desc": "An extension that renders, inside VS Code's Markdown preview, the exact output of a MkDocs DSFR page: dsfr_structure blocks, page header, and the fonts and icons of the French State Design System. Syntax errors are underlined as you type, and the output is checked automatically against the site's real engine on the 41 examples from the official documentation."
+        "desc": "An extension that renders, inside VS Code's Markdown preview, the exact output of a MkDocs DSFR page: dsfr_structure blocks, page header, and the fonts and icons of the French State Design System. Syntax errors are underlined as you type, and the output is checked automatically against the site's real engine on the 41 examples from the official documentation.",
+        "shot_alt": "VS Code Markdown preview showing an MkDocs DSFR page: table of contents, headings and alert boxes styled with the French State design system.",
+        "shot_caption": "The extension preview, on the component demo page. Light or dark theme, matching yours."
       },
       "memoire": {
         "title": "Training teams on AI without scaring them",
@@ -444,7 +446,9 @@
     "detail": "Details",
     "demo": "Demo",
     "repo_link": "View the repository on GitHub",
-    "studies_read": "Read the thesis summary"
+    "studies_read": "Read the thesis summary",
+    "testimonials_title": "What the people I worked with say",
+    "testimonials": []
   },
   "memoire": {
     "eyebrow": "Professional thesis",
