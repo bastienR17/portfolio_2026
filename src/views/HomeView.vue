@@ -17,8 +17,37 @@ useReveal()
 // ── Compteurs ────────────────────────────────────────────────
 // Faits vérifiables issus du CV plutôt que des chiffres d'impact : ancienneté
 // depuis 2023, étendue de l'offre, contextes traversés, certifications.
+
+/** Première mission : le stage à la SNCF, en mai 2023. */
+const CAREER_START = { year: 2023, month: 5 }
+
+/**
+ * Ancienneté, en années révolues.
+ *
+ * Le chiffre était écrit en dur. Un nombre en dur est vrai le jour où on
+ * l'écrit et faux ensuite, et le compteur de la page d'accueil est exactement
+ * ce que personne ne pense à relire — les trois ans affichés dataient de
+ * l'ouverture du site.
+ *
+ * Années révolues, et non différence des millésimes : au 1er janvier 2027,
+ * `2027 - 2023` annoncerait quatre ans pour trois ans et demi. Sur la page qui
+ * ouvre le site, l'arrondi généreux est précisément ce qu'un recruteur
+ * recalcule. Le détail affiché à côté, « Depuis 2023 », reste exact des deux
+ * façons : c'est le chiffre qui doit l'être.
+ */
+const yearsOfExperience = () => {
+  const now = new Date()
+  const months = (now.getFullYear() - CAREER_START.year) * 12 + (now.getMonth() + 1 - CAREER_START.month)
+  return Math.max(0, Math.floor(months / 12))
+}
+
 const stats = [
-  { target: 3, suffix: '', key: 'home.stat_experience', detail: 'home.stat_experience_detail' },
+  {
+    target: yearsOfExperience(),
+    suffix: '',
+    key: 'home.stat_experience',
+    detail: 'home.stat_experience_detail',
+  },
   { target: 4, suffix: '', key: 'home.stat_domains', detail: 'home.stat_domains_detail' },
   { target: 3, suffix: '', key: 'home.stat_sectors', detail: 'home.stat_sectors_detail' },
   { target: 3, suffix: '', key: 'home.stat_certs', detail: 'home.stat_certs_detail' },
