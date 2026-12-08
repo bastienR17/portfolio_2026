@@ -16,15 +16,15 @@ useReveal()
  * traduction par idée — un `_title` et un `_desc` — se seraient désalignées au
  * premier ajout, et une liste d'objets dans les locales ne passe pas le
  * contrôle de `check-locales.js` aussi lisiblement qu'une liste de chaînes.
- * Un seul message par idée, découpé ici sur le tiret cadratin, qui ne sert à
- * rien d'autre dans ces messages.
+ * Un seul message par idée, découpé ici sur le premier « - » (trait d'union
+ * entouré d'espaces), absent des intitulés.
  *
- * Sans tiret, tout le message est rendu comme corps de texte : une
+ * Sans séparateur, tout le message est rendu comme corps de texte : une
  * préconisation sans intitulé reste affichée, elle n'est simplement pas mise
  * en exergue.
  */
 const parts = (message) => {
-  const at = message.indexOf(' — ')
+  const at = message.indexOf(' - ')
   return at === -1
     ? { title: '', body: message }
     : { title: message.slice(0, at), body: message.slice(at + 3) }

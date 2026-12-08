@@ -16,7 +16,7 @@
   {
     "id": 620698079,
     "name": "Symfony_project_Ski_station",
-    "description": "Site de station de ski en Symfony et Tailwind — projet de groupe où j'ai développé le système de badges utilisateurs et l'affichage des webcams.",
+    "description": "Site de station de ski en Symfony et Tailwind - projet de groupe où j'ai développé le système de badges utilisateurs et l'affichage des webcams.",
     "languages": [
       "PHP",
       "Twig"
@@ -30,7 +30,7 @@
   {
     "id": 594180680,
     "name": "Tartiflette",
-    "description": "Site communautaire de films basé sur l'API The Movie DB (PHP, Tailwind), avec albums partagés — projet de groupe où j'ai réalisé l'intégration front.",
+    "description": "Site communautaire de films basé sur l'API The Movie DB (PHP, Tailwind), avec albums partagés - projet de groupe où j'ai réalisé l'intégration front.",
     "languages": [
       "PHP"
     ],

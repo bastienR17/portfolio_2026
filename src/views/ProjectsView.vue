@@ -68,9 +68,9 @@ const studyShots = {
  */
 const testimonials = computed(() => tm('projects.testimonials'))
 
-/** Sépare la citation de son attribution, sur le tiret cadratin. */
+/** Sépare la citation de son attribution, sur le dernier « - ». */
 const attribution = (entry) => {
-  const at = entry.lastIndexOf(' — ')
+  const at = entry.lastIndexOf(' - ')
   return at === -1
     ? { quote: entry, author: '' }
     : { quote: entry.slice(0, at), author: entry.slice(at + 3) }

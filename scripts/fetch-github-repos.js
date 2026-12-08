@@ -128,7 +128,9 @@ const demoUrl = (repo) => {
 const keep = (repo) => ({
   id: repo.id,
   name: repo.name,
-  description: repo.description,
+  // Le site n'utilise que le trait d'union : les tirets cadratin et
+  // demi-cadratin des descriptions GitHub sont normalisés au passage.
+  description: repo.description?.replace(/\s*[—–]\s*/g, ' - ') ?? null,
   languages: repo.languages,
   updated_at: repo.updated_at,
   html_url: repo.html_url,
